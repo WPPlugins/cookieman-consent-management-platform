@@ -16,7 +16,7 @@
  * Plugin Name: CookieMan - Consent Management Platform
  * Plugin URI: https://cookieman.net
  * Description: Take advantage of all CookieMan features to maximize your website's performance and manage your websites's cookies.
- * Version: 1.0.1
+ * Version: 1.0.5
  * Author: ML informatica srl
  * Author URI: https://www.mlinformaticasrl.it/
  * License: GPL-2.0+
@@ -32,9 +32,8 @@ if (!defined('ABSPATH')) {
 /**
  * Currently plugin version.
  * Start at version 1.0.0 and use SemVer - https://semver.org
- * Rename this for your plugin and update it as you release new versions.
  */
-define('COOKIEMAN_CMP_VERSION', '1.0.1');
+define('COOKIEMAN_CMP_VERSION', '1.0.5');
 define('COOKIEMAN_CMP_OPTION_PREFIX', 'cookieman_');
 define('COOKIEMAN_CMP_API_URL', 'cookieman_api_url');
 define('COOKIEMAN_CMP_TOKEN', 'cookieman_token');
@@ -78,7 +77,7 @@ add_action('plugins_loaded', function () {
 	$current_version  = COOKIEMAN_CMP_VERSION;
 
 	if ($stored_version !== $current_version) {
-		$new_api_url = 'https://nodeadmin.cookieman.net/wordpress';
+		$new_api_url = 'https://api-admin.cookieman.net/wordpress';
 		
 		update_option(COOKIEMAN_CMP_API_URL, $new_api_url);
 		

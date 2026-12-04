@@ -27,7 +27,7 @@ async function InitPage() {
 	// ---- SAVE TOKEN ----
 	CM_saveButton.prop("disabled", true).css("opacity", 0.6).css("pointer-events", "none");
 	CM_saveButton.on("click", async function () {
-		LOG_ToConsole("", "SaveToken - Begin");
+    	LOG_ToConsole("", "SaveToken - Begin");
 
 		CM_loader.show();
 
@@ -36,15 +36,23 @@ async function InitPage() {
 			token: CM_cookieman_token.val().trim()
 		});
 
+		// Controlla la risposta del save prima di fare PageRefresh
+		if (cookiemanData.ResponseToAsk.RetPragma == "Delete_Token") {
+			CM_Card_Body_ProcessMessage.text(cookiemanData_Resources.token_invalid).css("color", "var(--error)").show();
+			CM_loader.hide();
+			LOG_ToConsole("", "SaveToken - Token non valido");
+			return;
+		}
+
 		await PageRefresh("settings");
 
 		if (cookiemanData.ResponseToAsk.StoredToken && cookiemanData.ResponseToAsk.StoredToken !== "no_token") {
-			CM_Card_Body_ProcessMessage.text(cookiemanData_Resources.token_saved).css("color", "var(--primary)").show();
+			CM_Card_Body_Message.text(cookiemanData_Resources.token_saved).css("color", "var(--primary)").show();
 		}
 
 		LOG_ToConsole("", "SaveToken - End");
 	});
-
+	
 	// ---- RESET TOKEN ----
 	CM_resetButton.on("click", async function () {
 		LOG_ToConsole("", "ResetToken - Begin");

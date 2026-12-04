@@ -28,7 +28,7 @@ let CM_cookieman_token;
 function LOG_ToConsole(type, text_to_log, objToLog) {
 
 	if (cookiemanData.LogToConsole !== "1")
-		return;
+		return
 
 	switch (type) {
 		case "Error":

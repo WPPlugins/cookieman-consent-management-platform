@@ -138,6 +138,10 @@ class Cookieman_CMP_Admin {
 	}
 
 	public function define_admin_pages() {
+		$svg_path = plugin_dir_path(dirname(__DIR__) . '/cookieman.php') . 'admin/css/LogoIcon.svg';
+		$svg = file_get_contents($svg_path);
+		$icon = 'data:image/svg+xml;base64,' . base64_encode($svg);
+		
 		$admin_pages = [
 			[
 				'type'        => 'primary',
@@ -146,7 +150,7 @@ class Cookieman_CMP_Admin {
 				'capability'  => 'manage_options',
 				'menu_slug'   => 'cookieman-dashboard',
 				'callback'    => 'render_dashboard_view',
-				'icon'        =>  plugins_url('admin/css/LogoIcon.png', dirname(__DIR__) . '/cookieman.php'),
+				'icon'        =>  $icon,
 				'position'    => 30
 			],
 			[

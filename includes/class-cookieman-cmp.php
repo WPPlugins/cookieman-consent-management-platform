@@ -159,7 +159,7 @@ class Cookieman {
 			return;
 		};
 
-		$this->loader->add_action(hook: 'rest_api_init', component: $api_handler, callback: 'register_routes');
+		$this->loader->add_action('rest_api_init', $api_handler, 'register_routes');
 	}
 
 	/**
